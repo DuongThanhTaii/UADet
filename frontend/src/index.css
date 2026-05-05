@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: #eef2fb;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(24, 163, 125, 0.14), transparent 45%),
+    radial-gradient(circle at 100% 0%, rgba(51, 89, 165, 0.18), transparent 42%),
+    #0f1115;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3140 transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #2b3140;
+  border-radius: 999px;
+}
+
+html.light-theme {
+  color-scheme: light;
+}
+
+html.light-theme body {
+  color: #124874;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(18, 72, 116, 0.08), transparent 45%),
+    radial-gradient(circle at 100% 0%, rgba(207, 55, 61, 0.08), transparent 42%),
+    #fff;
+}
+
+html.light-theme .thin-scrollbar {
+  scrollbar-color: #12487433 transparent;
+}
+
+html.light-theme .thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #12487433;
+}
+
+html.light-theme .bg-panel,
+html.light-theme .bg-panel\/95,
+html.light-theme .bg-panel\/90,
+html.light-theme .bg-panelSoft,
+html.light-theme .bg-panelSoft\/90,
+html.light-theme .bg-panelSoft\/70,
+html.light-theme .bg-panelSoft\/50,
+html.light-theme .bg-panelSoft\/40,
+html.light-theme .bg-panelSoft\/30 {
+  background-color: #fff !important;
+}
+
+html.light-theme .bg-ink {
+  background-color: #fff !important;
+}
+
+html.light-theme .border-edge,
+html.light-theme .border-edge\/50 {
+  border-color: rgba(18, 72, 116, 0.22) !important;
+}
+
+html.light-theme .border-slate-500,
+html.light-theme .border-slate-600 {
+  border-color: rgba(18, 72, 116, 0.28) !important;
+}
+
+html.light-theme .text-slate-100,
+html.light-theme .text-slate-200,
+html.light-theme .text-slate-300,
+html.light-theme .text-slate-400,
+html.light-theme .text-slate-500 {
+  color: #124874 !important;
+}
+
+html.light-theme .text-ink {
+  color: #fff !important;
+}
+
+html.light-theme .text-accent {
+  color: #cf373d !important;
+}
+
+html.light-theme .bg-accent,
+html.light-theme .hover\:bg-emerald-300:hover {
+  background-color: #124874 !important;
+  color: #fff !important;
+}
+
+html.light-theme .bg-accentSoft\/60,
+html.light-theme .bg-accentSoft\/40,
+html.light-theme .bg-accentSoft\/30 {
+  background-color: rgba(18, 72, 116, 0.1) !important;
+}
+
+html.light-theme .border-accent,
+html.light-theme .border-accent\/40 {
+  border-color: #cf373d !important;
+}
+
+html.light-theme .hover\:text-accent:hover,
+html.light-theme .hover\:border-accent:hover {
+  color: #cf373d !important;
+  border-color: #cf373d !important;
+}
+
+html.light-theme .prose.prose-invert,
+html.light-theme .prose.prose-invert p,
+html.light-theme .prose.prose-invert li,
+html.light-theme .prose.prose-invert strong,
+html.light-theme .prose.prose-invert em {
+  color: #124874 !important;
+}
