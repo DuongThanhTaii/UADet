@@ -85,30 +85,45 @@ const parseUploadFiles = (files) => {
 const uploadPatientGroup = async (group) => {
   const { patientId, original, roi, bb, caption } = group;
 
-  if (!original || !roi || !caption) {
-    return {
-      success: false,
-      patientId,
+    if (!original || !roi || !caption) {
+      return {
+        success: false,
+        patientId,
       message: "Missing required files. Need original image, roi image and report caption",
-    };
-  }
+      };
+    }
 
-  const [originalUploaded, roiUploaded, bbUploaded] = await Promise.all([
-    uploadBufferToCloudinary(original.buffer, {
-      folder: `patients/${patientId}/original`,
-      public_id: `${patientId}_original`,
-    }),
-    uploadBufferToCloudinary(roi.buffer, {
-      folder: `patients/${patientId}/roi`,
-      public_id: `${patientId}_roi`,
-    }),
-    bb
-      ? uploadBufferToCloudinary(bb.buffer, {
-          folder: `patients/${patientId}/bb`,
-          public_id: `${patientId}_bb`,
-        })
-      : Promise.resolve(null),
-  ]);
+  let originalUploaded;
+  let roiUploaded;
+  let bbUploaded;
+
+  try {
+    [originalUploaded, roiUploaded, bbUploaded] = await Promise.all([
+      uploadBufferToCloudinary(original.buffer, {
+        folder: `patients/${patientId}/original`,
+        public_id: `${patientId}_original`,
+      }),
+      uploadBufferToCloudinary(roi.buffer, {
+        folder: `patients/${patientId}/roi`,
+        public_id: `${patientId}_roi`,
+      }),
+      bb
+        ? uploadBufferToCloudinary(bb.buffer, {
+            folder: `patients/${patientId}/bb`,
+            public_id: `${patientId}_bb`,
+          })
+        : Promise.resolve(null),
+    ]);
+  } catch (error) {
+    if (error.code === "FILE_TOO_LARGE") {
+      return {
+        success: false,
+        patientId,
+        message: error.message,
+      };
+    }
+    throw error;
+  }
 
   const patient = await upsertPatient({
     patientId,

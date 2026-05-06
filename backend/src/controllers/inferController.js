@@ -36,6 +36,10 @@ export const uploadXray = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
+    if (error.code === "FILE_TOO_LARGE") {
+      res.status(413).json({ message: error.message });
+      return;
+    }
     res.status(500).json({ message: "Failed to upload xray image" });
   }
 };
